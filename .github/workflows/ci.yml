@@ -1,0 +1,36 @@
+name: Java CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build and test
+        run: mvn --batch-mode verify
+
+      - name: Run the app
+        run: java -jar target/app.jar "GitHub Actions"
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: target/app.jar
